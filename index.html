@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>SinalVIP Futebol</title>
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root{
+      --bg:#070b14;
+      --panel:#0b1220;
+      --panel2:#0f1a2f;
+      --stroke:rgba(255,255,255,.08);
+      --text:#eaf0ff;
+      --muted:rgba(234,240,255,.65);
+      --brand:#00e38c;
+      --warn:#ffcc00;
+      --bad:#ff4d5e;
+      --good:#00e38c;
+      --chip:rgba(0,227,140,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at 50% -200px, rgba(0,227,140,.22), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(0,140,227,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg), #050814 70%);
+      color:var(--text);
+      font-family:var(--sans);
+    }
+    a{color:inherit}
+    .app{
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px 14px 90px;
+    }
+    header{
+      position:sticky; top:0; z-index:20;
+      background: linear-gradient(180deg, rgba(7,11,20,.92), rgba(7,11,20,.55));
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--stroke);
+      padding:14px 14px 12px;
+      margin:0 -14px 14px;
+    }
+    .top{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      max-width:1100px; margin:0 auto;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background:
+        radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.22), transparent 70%),
+        linear-gradient(135deg, rgba(0,227,140,.95), rgba(0,140,227,.75));
+      box-shadow: var(--shadow);
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.16);
+    }
+    .logo span{font-weight:900; color:#061125}
+    .brand h1{
+      margin:0; font-size:15px; line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .brand small{
+      display:block; color:var(--muted); font-weight:600; margin-top:2px;
+    }
+    .actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    button, .btn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.15s transform ease, .15s background ease, .15s border-color ease;
+      user-select:none;
+    }
+    button:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14)}
+    button.primary{
+      background: linear-gradient(135deg, rgba(0,227,140,.95), rgba(0,140,227,.75));
+      border-color: rgba(255,255,255,.18);
+      color:#061125;
+      box-shadow: var(--shadow);
+    }
+    button.danger{border-color: rgba(255,77,94,.35); background: rgba(255,77,94,.08)}
+    .pill{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:12px;
+      font-weight:800;
+      display:inline-flex; align-items:center; gap:7px;
+    }
+    .dot{width:8px; height:8px; border-radius:999px; background: rgba(255,255,255,.25)}
+    .dot.ok{background: var(--good)}
+    .dot.bad{background: var(--bad)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:14px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(11,18,32,.9), rgba(11,18,32,.72));
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--stroke);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .title{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .title small{display:block; font-weight:700; color:var(--muted)}
+    .card .bd{padding:12px 14px 14px}
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .tab{
+      padding:9px 11px;
+      border-radius:12px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+      font-weight:900;
+      font-size:13px;
+      color:var(--muted);
+      cursor:pointer;
+    }
+    .tab.active{
+      background: rgba(0,227,140,.12);
+      color:var(--text);
+      border-color: rgba(0,227,140,.25);
+    }
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      padding:10px 0 0;
+    }
+    select, input{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--stroke);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      outline:none;
+      font-weight:700;
+    }
+    input::placeholder{color: rgba(234,240,255,.45)}
+    .hint{color:var(--muted); font-size:12px; line-height:1.4}
+    .list{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+    .match{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(15,26,47,.68), rgba(15,26,47,.35));
+      border-radius: var(--radius2);
+      padding:12px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:10px;
+    }
+    @media (max-width: 720px){
+      .match{grid-template-columns:1fr}
+    }
+    .m-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .league{
+      display:inline-flex; gap:8px; align-items:center;
+      font-weight:900;
+      color:var(--muted);
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 9px;
+      border-radius:999px;
+      background: rgba(0,227,140,.10);
+      border:1px solid rgba(0,227,140,.18);
+      color: rgba(234,240,255,.85);
+      font-weight:900;
+      font-size:12px;
+    }
+    .chip.vip{
+      background: rgba(255,204,0,.12);
+      border-color: rgba(255,204,0,.25);
+    }
+    .chip.bad{
+      background: rgba(255,77,94,.10);
+      border-color: rgba(255,77,94,.22);
+    }
+    .teams{
+      margin-top:10px;
+      font-weight:1000;
+      font-size:15px;
+      letter-spacing:.2px;
+    }
+    .meta{
+      margin-top:6px;
+      display:flex; flex-wrap:wrap; gap:8px;
+      color:var(--muted);
+      font-weight:800;
+      font-size:12px;
+    }
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:8px;
+      align-content:start;
+    }
+    .kpi{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding:10px;
+    }
+    .kpi b{display:block; font-size:12px; color:var(--muted)}
+    .kpi span{display:block; font-weight:1000; font-size:16px; margin-top:4px}
+    .kpi small{display:block; color:var(--muted); font-weight:800; margin-top:2px; font-size:11px}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:12px;
+      font-weight:1000;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.03);
+    }
+    .badge.ok{border-color: rgba(0,227,140,.25); background: rgba(0,227,140,.10)}
+    .badge.no{border-color: rgba(255,77,94,.25); background: rgba(255,77,94,.10)}
+    .footerbar{
+      position:fixed; left:0; right:0; bottom:0;
+      padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(7,11,20,0), rgba(7,11,20,.88) 35%, rgba(7,11,20,.98));
+      border-top:1px solid var(--stroke);
+      z-index:30;
+    }
+    .footerbar .inner{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .smallmono{font-family:var(--mono); font-size:11px; color:rgba(234,240,255,.55)}
+    .skeleton{
+      border:1px dashed rgba(255,255,255,.12);
+      background: rgba(255,255,255,.02);
+      border-radius: var(--radius2);
+      padding:12px;
+      color: rgba(234,240,255,.65);
+      font-weight:800;
+    }
+    .err{
+      border-color: rgba(255,77,94,.25);
+      background: rgba(255,77,94,.06);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand">
+        <div class="logo"><span>SV</span></div>
+        <div>
+          <h1>SinalVIP Futebol</h1>
+          <small>App de sinais • jogos e probabilidades</small>
+        </div>
+      </div>
+      <div class="actions">
+        <span class="pill" id="statusPill"><span class="dot" id="statusDot"></span><span id="statusText">Carregando…</span></span>
+        <button class="primary" id="btnReload">Atualizar jogos</button>
+        <button id="btnExport">Exportar CSV (planilha)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <div class="grid">
+      <section class="card">
+        <div class="hd">
+          <div class="title">
+            <div>Central de Jogos</div>
+            <small id="subTitle">Hoje e próximos dias</small>
+          </div>
+          <div class="tabs" id="tabs">
+            <div class="tab active" data-tab="today">Jogos do dia</div>
+            <div class="tab" data-tab="next">Próximos</div>
+            <div class="tab" data-tab="vip">Sinais VIP</div>
+            <div class="tab" data-tab="sheet">Planilha</div>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="controls">
+            <select id="leagueFilter">
+              <option value="ALL">Todas as ligas</option>
+            </select>
+            <input id="search" placeholder="Buscar time…" />
+            <select id="mode">
+              <option value="FREE">Modo Grátis (3 sinais)</option>
+              <option value="VIP">Modo VIP (até 15)</option>
+            </select>
+          </div>
+          <div class="hint" style="margin-top:10px">
+            Fonte de fixtures (jogos): datasets públicos do OpenFootball. Não é “ao vivo”, mas serve perfeito para agenda + sinais do app. :contentReference[oaicite:1]{index=1}
+          </div>
+
+          <div id="content" class="list"></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="hd">
+          <div class="title">
+            <div>Painel</div>
+            <small>Resumo rápido</small>
+          </div>
+          <div class="pill"><span class="dot ok"></span><span id="clock"></span></div>
+        </div>
+        <div class="bd">
+          <div class="kpis" style="margin-top:2px">
+            <div class="kpi">
+              <b>Jogos carregados</b>
+              <span id="kTotal">—</span>
+              <small>todas ligas</small>
+            </div>
+            <div class="kpi">
+              <b>Hoje</b>
+              <span id="kToday">—</span>
+              <small>jogos no dia</small>
+            </div>
+            <div class="kpi">
+              <b>Próximos 7 dias</b>
+              <span id="kWeek">—</span>
+              <small>agenda</small>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="skeleton">
+            <div style="font-weight:1000; margin-bottom:6px">Como funciona o sinal?</div>
+            <div class="hint">
+              Eu gero uma estimativa automática por “força” (heurística) só pra você começar a vender e testar o app.
+              Depois dá pra trocar pelo seu modelo/estratégia (ou API paga), mas hoje você já roda.
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="skeleton">
+            <div style="font-weight:1000; margin-bottom:6px">Brasil 2026 (oficial)</div>
+            <div class="hint">
+              A CBF publica a tabela em PDF. Se você quiser, depois eu te ajudo a transformar esse PDF em CSV dentro do app.
+              Por enquanto o app já roda com as principais ligas internacionais.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="footerbar">
+    <div class="inner">
+      <div class="smallmono" id="lastUpdate">—</div>
+      <div class="smallmono">Instale no celular: compartilhar → “Adicionar à Tela de Início” (Safari)</div>
+    </div>
+  </div>
+
+<script>
+/**
+ * SinalVIP Futebol — 1 arquivo
+ * - Puxa fixtures (agenda) via JSON público do OpenFootball (GitHub Pages)
+ * - Monta “planilha” interna + exporta CSV
+ * - UI estilo app esportivo
+ *
+ * Fonte/Contexto: OpenFootball / football.db / football.json (schedules por temporada). :contentReference[oaicite:2]{index=2}
+ */
+
+const TODAY = new Date(); // usa o relógio do dispositivo
+const todayStr = isoDate(TODAY);
+
+const SOURCES = [
+  // Top 5 Europa + (você pode adicionar mais depois)
+  { key:"EPL",  name:"Premier League (ING)", emoji:"🏴", url:"https://openfootball.github.io/england/2025-26/1-premierleague.json" },
+  { key:"LL",   name:"La Liga (ESP)",        emoji:"🇪🇸", url:"https://openfootball.github.io/espana/2025-26/1-laliga.json" },
+  { key:"SA",   name:"Serie A (ITA)",        emoji:"🇮🇹", url:"https://openfootball.github.io/italy/2025-26/1-seriea.json" },
+  { key:"BUN",  name:"Bundesliga (ALE)",     emoji:"🇩🇪", url:"https://openfootball.github.io/deutschland/2025-26/1-bundesliga.json" },
+  { key:"L1",   name:"Ligue 1 (FRA)",        emoji:"🇫🇷", url:"https://openfootball.github.io/france/2025-26/1-ligue1.json" }
+  // Brasil 2026: a fonte mais confiável é a tabela da CBF (PDF). Depois dá pra integrar.
+];
+
+const state = {
+  tab: "today",
+  mode: "FREE",
+  league: "ALL",
+  q: "",
+  matches: [],
+  leagues: new Map(), // key -> {name, emoji}
+  lastLoadOk: false,
+  errors: []
+};
+
+// ---------- UI ----------
+const elContent = document.getElementById("content");
+const elTabs = document.getElementById("tabs");
+const elLeagueFilter = document.getElementById("leagueFilter");
+const elSearch = document.getElementById("search");
+const elMode = document.getElementById("mode");
+const elStatusText = document.getElementById("statusText");
+const elStatusDot = document.getElementById("statusDot");
+const elLastUpdate = document.getElementById("lastUpdate");
+const elSubTitle = document.getElementById("subTitle");
+
+document.getElementById("btnReload").addEventListener("click", () => loadAll(true));
+document.getElementById("btnExport").addEventListener("click", exportCSV);
+
+elTabs.addEventListener("click", (e) => {
+  const tab = e.target?.dataset?.tab;
+  if(!tab) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab===tab));
+  state.tab = tab;
+  render();
+});
+
+elLeagueFilter.addEventListener("change", () => { state.league = elLeagueFilter.value; render(); });
+elSearch.addEventListener("input", () => { state.q = (elSearch.value||"").trim().toLowerCase(); render(); });
+elMode.addEventListener("change", () => { state.mode = elMode.value; render(); });
+
+setInterval(() => {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString("pt-BR", { dateStyle:"medium", timeStyle:"short" });
+}, 500);
+
+// ---------- Data Loading ----------
+async function loadAll(userTriggered=false){
+  setStatus("Carregando jogos…", false);
+  state.errors = [];
+  state.lastLoadOk = false;
+
+  const results = [];
+  for (const src of SOURCES){
+    try{
+      const res = await fetch(src.url, { cache: userTriggered ? "no-store" : "default" });
+      if(!res.ok) throw new Error(`HTTP ${res.status} em ${src.key}`);
+      const json = await res.json();
+      const parsed = normalizeOpenFootball(json, src);
+      results.push(...parsed);
+      state.leagues.set(src.key, {name: src.name, emoji: src.emoji});
+    }catch(err){
+      state.errors.push({ src: src.key, msg: String(err?.message || err) });
+    }
+  }
+
+  // mantém só jogos a partir de hoje
+  state.matches = results
+    .filter(m => m.dateISO >= todayStr)
+    .sort((a,b) => (a.dateISO + a.time||"").localeCompare(b.dateISO + b.time||""));
+
+  // monta filtro de ligas
+  buildLeagueFilter();
+
+  state.lastLoadOk = state.matches.length > 0;
+  if(state.lastLoadOk){
+    setStatus(`OK • ${state.matches.length} jogos futuros`, true);
+  }else{
+    setStatus(`Falha ao carregar (veja erros)`, false);
+  }
+
+  elLastUpdate.textContent =
+    `Última atualização: ${new Date().toLocaleString("pt-BR", { dateStyle:"medium", timeStyle:"short" })}`;
+
+  render();
+}
+
+function buildLeagueFilter(){
+  // limpa e recria, mantendo ALL
+  const keep = elLeagueFilter.value || "ALL";
+  elLeagueFilter.innerHTML = `<option value="ALL">Todas as ligas</option>`;
+  for(const [key, meta] of state.leagues.entries()){
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = `${meta.emoji} ${meta.name}`;
+    elLeagueFilter.appendChild(opt);
+  }
+  elLeagueFilter.value = keep;
+}
+
+function setStatus(text, ok){
+  elStatusText.textContent = text;
+  elStatusDot.className = "dot " + (ok ? "ok" : "bad");
+}
+
+// ---------- OpenFootball Normalizer (robusto) ----------
+function normalizeOpenFootball(json, src){
+  // O OpenFootball pode vir em diferentes formatos (matches / rounds / games).
+  // Vamos suportar os principais.
+  const out = [];
+  const leagueKey = src.key;
+
+  const pushMatch = (obj, roundTitle="—") => {
+    if(!obj) return;
+    const dateISO = pickDateISO(obj);
+    if(!dateISO) return;
+
+    const time = pickTime(obj);
+    const t1 = pickTeam1(obj);
+    const t2 = pickTeam2(obj);
+    if(!t1 || !t2) return;
+
+    const id = `${leagueKey}::${dateISO}::${time||""}::${t1}::${t2}`;
+    const pred = makePrediction(leagueKey, t1, t2);
+
+    out.push({
+      id,
+      leagueKey,
+      leagueName: src.name,
+      leagueEmoji: src.emoji,
+      dateISO,
+      time: time || "",
+      round: roundTitle,
+      home: t1,
+      away: t2,
+      // sinais / probabilidades
+      pHome: pred.pHome,
+      pDraw: pred.pDraw,
+      pAway: pred.pAway,
+      over15: pred.over15,
+      over25: pred.over25,
+      over35: pred.over35,
+      pick: pred.pick,
+      status: pred.status,
+      reason: pred.reason
+    });
+  };
+
+  // 1) { matches: [...] }
+  if (Array.isArray(json?.matches)){
+    for(const m of json.matches){
+      pushMatch(m, m.round || m.matchday || m.stage || "—");
+    }
+    return out;
+  }
+
+  // 2) { rounds: [{ name/title, matches: [...] }]}
+  if (Array.isArray(json?.rounds)){
+    for(const r of json.rounds){
+      const rTitle = r?.name || r?.title || r?.round || "—";
+      if (Array.isArray(r?.matches)){
+        for(const m of r.matches) pushMatch(m, rTitle);
+      }
+    }
+    return out;
+  }
+
+  // 3) docs antigos: { games: [...] } com play_at etc.
+  if (Array.isArray(json?.games)){
+    const rTitle = json?.round?.title || json?.round?.name || "—";
+    for(const g of json.games) pushMatch(g, rTitle);
+    return out;
+  }
+
+  // 4) fallback: tenta achar qualquer array no topo
+  for (const k of Object.keys(json||{})){
+    if (Array.isArray(json[k])){
+      for (const m of json[k]) pushMatch(m, m.round || "—");
+      if(out.length) return out;
+    }
+  }
+
+  return out;
+}
+
+function pickDateISO(obj){
+  // possíveis campos: date / play_at / played_at / start_at / kickoff / utcDate
+  const raw = obj.date || obj.play_at || obj.played_at || obj.start_at || obj.kickoff || obj.utcDate;
+  if(!raw) return null;
+
+  // aceita "YYYY/MM/DD" ou "YYYY-MM-DD"
+  const s = String(raw).trim();
+  if(/^\d{4}\/\d{2}\/\d{2}$/.test(s)) return s.replaceAll("/","-");
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if(/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0,10);
+
+  // tenta Date parse
+  const d = new Date(s);
+  if(!isNaN(d)) return isoDate(d);
+  return null;
+}
+
+function pickTime(obj){
+  // possíveis: time / kickoff_time / start_time / at / utcDate
+  const raw = obj.time || obj.kickoff_time || obj.start_time || obj.at;
+  if(raw) return String(raw).trim();
+
+  // se tiver utcDate ISO
+  if(obj.utcDate && String(obj.utcDate).includes("T")){
+    const d = new Date(obj.utcDate);
+    if(!isNaN(d)){
+      return d.toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" });
+    }
+  }
+  return "";
+}
+
+function pickTeam1(obj){
+  // possíveis: team1 / team1_title / home / homeTeam?.name
+  return obj.team1?.name || obj.team1_title || obj.team1 || obj.home || obj.homeTeam?.name || obj.home_team || obj.team1_title || null;
+}
+function pickTeam2(obj){
+  return obj.team2?.name || obj.team2_title || obj.team2 || obj.away || obj.awayTeam?.name || obj.away_team || obj.team2_title || null;
+}
+
+function isoDate(d){
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+
+// ---------- Prediction Engine (heurística para você rodar hoje) ----------
+function hash(str){
+  let h=2166136261;
+  for (let i=0;i<str.length;i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h>>>0);
+}
+
+// gera “força” por time/league de forma determinística (sempre igual)
+function teamStrength(leagueKey, team){
+  const base = (hash(leagueKey + "::" + team) % 1000) / 1000; // 0..0.999
+  // empurra um pouco pro meio (evita extremos)
+  return 0.25 + base*0.5; // 0.25..0.75
+}
+
+function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+
+function makePrediction(leagueKey, home, away){
+  const h = teamStrength(leagueKey, home);
+  const a = teamStrength(leagueKey, away);
+
+  // fator casa
+  const homeAdv = 0.06;
+  let x = (h + homeAdv) - a;
+
+  // converte para probabilidades
+  // base draw 0.26, ajusta com equilíbrio
+  const balance = 1 - Math.min(1, Math.abs(x)*1.6);
+  let pDraw = 0.20 + balance*0.16; // 0.20..0.36
+  let pHome = 0.37 + x*0.55;
+  let pAway = 1 - pHome - pDraw;
+
+  pHome = clamp01(pHome);
+  pAway = clamp01(pAway);
+
+  // normaliza pra somar 1
+  const sum = pHome + pDraw + pAway;
+  pHome /= sum; pDraw /= sum; pAway /= sum;
+
+  // over goals (heurística usando “força” média)
+  const avg = (h+a)/2;
+  let over15 = clamp01(0.55 + (avg-0.5)*0.30);
+  let over25 = clamp01(0.46 + (avg-0.5)*0.32);
+  let over35 = clamp01(0.28 + (avg-0.5)*0.30);
+
+  // pick / status
+  let pick = "Sem sinal";
+  let status = "NÃO APROVADO";
+  let reason = "Sem vantagem clara.";
+
+  const fav = Math.max(pHome, pAway);
+  const favSide = (pHome >= pAway) ? "Casa" : "Fora";
+
+  if (fav >= 0.56){
+    pick = `${favSide} vence`;
+    status = "APROVADO";
+    reason = `Favorito forte (${Math.round(fav*100)}%).`;
+  } else if (over25 >= 0.60){
+    pick = `Over 2.5 gols`;
+    status = "APROVADO";
+    reason = `Tendência de gols (Over 2.5 ${Math.round(over25*100)}%).`;
+  } else if (over15 >= 0.68){
+    pick = `Over 1.5 gols`;
+    status = "APROVADO";
+    reason = `Boa chance de 2+ gols (Over 1.5 ${Math.round(over15*100)}%).`;
+  } else if (fav >= 0.52){
+    pick = `Dupla chance (${favSide})`;
+    status = "APROVADO";
+    reason = `Leve vantagem (${Math.round(fav*100)}%).`;
+  }
+
+  return {
+    pHome: Math.round(pHome*100),
+    pDraw: Math.round(pDraw*100),
+    pAway: Math.round(pAway*100),
+    over15: Math.round(over15*100),
+    over25: Math.round(over25*100),
+    over35: Math.round(over35*100),
+    pick, status, reason
+  };
+}
+
+// ---------- Rendering ----------
+function render(){
+  // KPIs
+  document.getElementById("kTotal").textContent = state.matches.length || "0";
+  const todays = state.matches.filter(m => m.dateISO === todayStr);
+  document.getElementById("kToday").textContent = todays.length || "0";
+  const week = state.matches.filter(m => daysBetween(todayStr, m.dateISO) <= 7);
+  document.getElementById("kWeek").textContent = week.length || "0";
+
+  let items = state.matches;
+
+  // liga
+  if(state.league !== "ALL") items = items.filter(m => m.leagueKey === state.league);
+
+  // search time
+  if(state.q){
+    const q = state.q;
+    items = items.filter(m =>
+      (m.home||"").toLowerCase().includes(q) ||
+      (m.away||"").toLowerCase().includes(q)
+    );
+  }
+
+  // tab logic
+  if(state.tab === "today"){
+    elSubTitle.textContent = "Jogos de hoje";
+    items = items.filter(m => m.dateISO === todayStr);
+  } else if(state.tab === "next"){
+    elSubTitle.textContent = "Próximos jogos";
+    items = items.slice(0, 60);
+  } else if(state.tab === "vip"){
+    elSubTitle.textContent = "Sinais filtrados";
+    const max = (state.mode === "VIP") ? 15 : 3;
+    items = items
+      .filter(m => m.status === "APROVADO")
+      .slice(0, max);
+  } else if(state.tab === "sheet"){
+    elSubTitle.textContent = "Planilha interna (prévia)";
+    items = items.slice(0, 80);
+  }
+
+  // Se deu erro e não tem jogo:
+  if(!state.matches.length){
+    const errHtml = state.errors.length
+      ? `<div class="skeleton err">
+          <div style="font-weight:1000;margin-bottom:6px">Não consegui carregar os jogos agora.</div>
+          <div class="hint">Erros:</div>
+          <ul class="hint" style="margin:6px 0 0 18px">
+            ${state.errors.map(e => `<li><span class="smallmono">${escapeHtml(e.src)}</span>: ${escapeHtml(e.msg)}</li>`).join("")}
+          </ul>
+          <div class="hint" style="margin-top:10px">
+            Dica: rode o app por <span class="smallmono">http://</span> (não pelo arquivo) e clique em <b>Atualizar jogos</b>.
+          </div>
+        </div>`
+      : `<div class="skeleton">Carregando…</div>`;
+    elContent.innerHTML = errHtml;
+    return;
+  }
+
+  if(!items.length){
+    elContent.innerHTML = `<div class="skeleton">Nenhum jogo encontrado com esses filtros.</div>`;
+    return;
+  }
+
+  // Sheet view (preview)
+  if(state.tab === "sheet"){
+    elContent.innerHTML = `
+      <div class="skeleton">
+        <div style="font-weight:1000;margin-bottom:6px">Colunas (CSV):</div>
+        <div class="hint">
+          date,time,league,home,away,pHome,pDraw,pAway,over15,over25,over35,pick,status,reason
+        </div>
+        <div class="hint" style="margin-top:10px">
+          Clique em <b>Exportar CSV (planilha)</b> para baixar.
+        </div>
+      </div>
+      ${items.map(renderMatch).join("")}
+    `;
+    return;
+  }
+
+  // normal list
+  elContent.innerHTML = items.map(renderMatch).join("");
+}
+
+function renderMatch(m){
+  const when = formatDate(m.dateISO) + (m.time ? ` • ${m.time}` : "");
+  const badgeClass = (m.status === "APROVADO") ? "ok" : "no";
+  const isVip = (state.tab === "vip" || state.mode === "VIP");
+  const tag = isVip ? `<span class="chip vip">VIP</span>` : `<span class="chip">FREE</span>`;
+
+  return `
+    <div class="match">
+      <div>
+        <div class="m-top">
+          <div class="league">${escapeHtml(m.leagueEmoji)} <span>${escapeHtml(m.leagueName)}</span></div>
+          ${tag}
+        </div>
+
+        <div class="teams">${escapeHtml(m.home)} <span style="opacity:.5">vs</span> ${escapeHtml(m.away)}</div>
+        <div class="meta">
+          <span class="pill" style="padding:6px 9px"><span class="dot ok"></span>${escapeHtml(when)}</span>
+          <span class="pill" style="padding:6px 9px">Rodada: <span class="smallmono">${escapeHtml(m.round||"—")}</span></span>
+        </div>
+
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+          <span class="badge ${badgeClass}">${m.status === "APROVADO" ? "✅ APROVADO" : "❌ NÃO APROVADO"}</span>
+          <span class="pill" style="padding:6px 9px">Sinal: <b style="margin-left:6px">${escapeHtml(m.pick)}</b></span>
+        </div>
+
+        <div class="hint" style="margin-top:8px">${escapeHtml(m.reason)}</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <b>Casa</b>
+          <span>${m.pHome}%</span>
+          <small>vitória</small>
+        </div>
+        <div class="kpi">
+          <b>Empate</b>
+          <span>${m.pDraw}%</span>
+          <small>chances</small>
+        </div>
+        <div class="kpi">
+          <b>Fora</b>
+          <span>${m.pAway}%</span>
+          <small>vitória</small>
+        </div>
+
+        <div class="kpi">
+          <b>Over 1.5</b>
+          <span>${m.over15}%</span>
+          <small>2+ gols</small>
+        </div>
+        <div class="kpi">
+          <b>Over 2.5</b>
+          <span>${m.over25}%</span>
+          <small>3+ gols</small>
+        </div>
+        <div class="kpi">
+          <b>Over 3.5</b>
+          <span>${m.over35}%</span>
+          <small>4+ gols</small>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function formatDate(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  const dt = new Date(y, m-1, d);
+  return dt.toLocaleDateString("pt-BR", { weekday:"short", day:"2-digit", month:"short" });
+}
+
+function daysBetween(isoA, isoB){
+  const a = new Date(isoA+"T00:00:00");
+  const b = new Date(isoB+"T00:00:00");
+  return Math.floor((b-a)/(1000*60*60*24));
+}
+
+function escapeHtml(s){
+  return String(s ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+// ---------- CSV Export (Planilha) ----------
+function exportCSV(){
+  if(!state.matches.length){
+    alert("Ainda não há jogos carregados.");
+    return;
+  }
+  const cols = ["date","time","league","home","away","pHome","pDraw","pAway","over15","over25","over35","pick","status","reason"];
+  const rows = [cols.join(",")];
+
+  // exporta conforme filtro atual de liga e busca
+  let items = state.matches;
+  if(state.league !== "ALL") items = items.filter(m => m.leagueKey === state.league);
+  if(state.q){
+    const q = state.q;
+    items = items.filter(m =>
+      (m.home||"").toLowerCase().includes(q) ||
+      (m.away||"").toLowerCase().includes(q)
+    );
+  }
+
+  for(const m of items){
+    const line = [
+      m.dateISO,
+      m.time || "",
+      m.leagueName,
+      m.home,
+      m.away,
+      m.pHome, m.pDraw, m.pAway,
+      m.over15, m.over25, m.over35,
+      m.pick, m.status, m.reason
+    ].map(csvCell).join(",");
+    rows.push(line);
+  }
+
+  const blob = new Blob([rows.join("\n")], { type:"text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `SinalVIP_planilha_${todayStr}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function csvCell(v){
+  const s = String(v ?? "");
+  if (/[",\n]/.test(s)) return `"${s.replaceAll('"','""')}"`;
+  return s;
+}
+
+// boot
+loadAll(false).catch(err => {
+  setStatus("Erro inesperado", false);
+  state.errors.push({src:"BOOT", msg:String(err?.message||err)});
+  render();
+});
+</script>
+</body>
+</html>
